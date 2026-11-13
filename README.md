@@ -169,7 +169,7 @@ Findings can be pushed to any webhook or to a syslog collector — point `-syslo
 
 Self-hosted security tools on one engine — TLS monitoring, attack-surface discovery, canary tokens, CVE prioritisation, firewall auditing, log correlation, DMARC, and this. See the full line and the **Hexward Suite** bundle at **[whop.com/nizar-tuanku](https://whop.com/nizar-tuanku)**.
 
-More from Nizar Tuanku: [YouTube](https://www.youtube.com/@nizartuanku7102) · [TikTok](https://www.tiktok.com/@nizartuanku) · Instagram [@nizartuanku]
+More from Nizar Tuanku: [YouTube](https://www.youtube.com/@nizartuanku7102) · Instagram [@nizartuanku]
 
 ## License
 
