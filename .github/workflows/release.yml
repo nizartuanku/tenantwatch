@@ -47,6 +47,7 @@ jobs:
             -ldflags '-s -w -linkmode external -extldflags "-static"' \
             -o "dist/pkg/${BIN}" "${CMD}"
           cp README.md dist/pkg/
+          cp tenants.example.json dist/pkg/
           cp "${LICENSE_SRC}" "dist/pkg/${LICENSE_DST}"
           if [ -n "${DIR_PREFIX}" ]; then
             d="${DIR_PREFIX}${version}"

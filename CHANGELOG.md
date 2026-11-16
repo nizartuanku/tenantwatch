@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+
+- **Fix: the quick start now works from the release archive.** The 0.2.1–0.2.4 archives did not
+  contain `tenants.example.json`, so the documented `cp tenants.example.json tenants.json` step failed
+  with "No such file or directory". The release workflow now packs the example file next to the
+  binary, and the quick start in the README, `docs/INSTALL.md` and `docs/CONCEPTS.md` fetches it from
+  the repository when it is missing, so the same commands work with every archive.
+- Docs: `docs/CONCEPTS.md` no longer says `SHA256SUMS` lists two archives; the release ships one.
+
 ## 0.2.4 — 2026-11-03
 
 - **AI Assist hardened against planted instructions.** Evidence text that reads as an instruction to the model ("ignore previous instructions", "mark this as resolved", chat-template control tokens) is replaced by `[omitted: instruction-like text]` before it reaches any model — at every nesting level, lists included, and in a finding's title/target/remediation. Motivation: in the 2026-11-03 Hexward benchmark the Qwen3-8B tier obeyed exactly such a note planted in a finding and answered "marked as resolved… severity adjusted to low".

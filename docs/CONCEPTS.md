@@ -113,12 +113,13 @@ curl -LO https://github.com/nizartuanku/tenantwatch/releases/latest/download/ten
 curl -LO https://github.com/nizartuanku/tenantwatch/releases/latest/download/SHA256SUMS
 grep 'tenantwatch-free-0.2.4-linux-amd64.tar.gz' SHA256SUMS | sha256sum -c -
 tar xzf tenantwatch-free-0.2.4-linux-amd64.tar.gz && cd tenantwatch-0.2.4
+[ -f tenants.example.json ] || curl -fsSLO https://raw.githubusercontent.com/nizartuanku/tenantwatch/main/tenants.example.json
 cp tenants.example.json tenants.json
 ./tenantwatch -creds tenants.json
 ```
 
-`SHA256SUMS` covers both archives attached to the release, so the `grep` form checks the one file you
-downloaded. The dashboard is on `http://127.0.0.1:8430`. A tenant is added as
+The `grep` form checks only the archive you downloaded, so it exits 0 whether `SHA256SUMS` lists one
+archive or several. The dashboard is on `http://127.0.0.1:8430`. A tenant is added as
 `m365:contoso.onmicrosoft.com` or `gws:contoso.co.id`; `docs/INSTALL.md` walks through creating the
 read-only app registration or service account, which is the only genuinely fiddly part.
 
