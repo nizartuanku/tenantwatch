@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- **New licence keys start with `HXW1-`.** Keys issued before November 2026 start with `SNTL1-`; they carry the same signed payload and stay valid in this and every later release, with no action needed. Surrounding spaces or a trailing newline from copy-paste no longer make a key unreadable.
 - **Fix: the quick start now works from the release archive.** The 0.2.1–0.2.4 archives did not
   contain `tenants.example.json`, so the documented `cp tenants.example.json tenants.json` step failed
   with "No such file or directory". The release workflow now packs the example file next to the
