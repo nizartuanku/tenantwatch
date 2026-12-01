@@ -157,7 +157,7 @@ See [docs/INSTALL.md](docs/INSTALL.md) for the read-only app-registration (M365)
 
 ```sh
 # from a release tarball
-tar xzf tenantwatch-free-0.2.4-linux-amd64.tar.gz && cd tenantwatch-0.2.4
+tar xzf tenantwatch-free-0.2.5-linux-amd64.tar.gz && cd tenantwatch-0.2.5
 [ -f tenants.example.json ] || curl -fsSLO https://raw.githubusercontent.com/nizartuanku/tenantwatch/main/tenants.example.json
 cp tenants.example.json tenants.json   # fill in your read-only credentials
 ./tenantwatch -creds tenants.json

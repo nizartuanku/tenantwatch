@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.2.5 — 2026-12-02
 
 - **New licence keys start with `HXW1-`.** Keys issued before November 2026 start with `SNTL1-`; they carry the same signed payload and stay valid in this and every later release, with no action needed. Surrounding spaces or a trailing newline from copy-paste no longer make a key unreadable.
 - **Fix: the quick start now works from the release archive.** The 0.2.1–0.2.4 archives did not
@@ -9,6 +9,7 @@
   binary, and the quick start in the README, `docs/INSTALL.md` and `docs/CONCEPTS.md` fetches it from
   the repository when it is missing, so the same commands work with every archive.
 - Docs: `docs/CONCEPTS.md` no longer says `SHA256SUMS` lists two archives; the release ships one.
+- Docs: the README footer no longer links to a TikTok account.
 
 ## 0.2.4 — 2026-11-03
 

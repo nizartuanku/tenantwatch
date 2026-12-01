@@ -6,7 +6,7 @@ TenantWatch reads your tenant **read-only**. You grant it read-only credentials 
 
 ```sh
 sha256sum -c SHA256SUMS
-tar xzf tenantwatch-free-0.2.4-linux-amd64.tar.gz && cd tenantwatch-0.2.4
+tar xzf tenantwatch-free-0.2.5-linux-amd64.tar.gz && cd tenantwatch-0.2.5
 [ -f tenants.example.json ] || curl -fsSLO https://raw.githubusercontent.com/nizartuanku/tenantwatch/main/tenants.example.json
 cp tenants.example.json tenants.json
 ./tenantwatch -creds tenants.json          # dashboard on http://127.0.0.1:8430
