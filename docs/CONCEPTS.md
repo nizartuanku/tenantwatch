@@ -109,8 +109,8 @@ that suggest a door has already been used.
 ## Try it on one tenant
 
 ```
-curl -LO https://github.com/nizartuanku/tenantwatch/releases/latest/download/tenantwatch-free-0.2.5-linux-amd64.tar.gz
-curl -LO https://github.com/nizartuanku/tenantwatch/releases/latest/download/SHA256SUMS
+curl -LO https://github.com/nizartuanku/tenantwatch/releases/download/v0.2.5/tenantwatch-free-0.2.5-linux-amd64.tar.gz
+curl -LO https://github.com/nizartuanku/tenantwatch/releases/download/v0.2.5/SHA256SUMS
 grep 'tenantwatch-free-0.2.5-linux-amd64.tar.gz' SHA256SUMS | sha256sum -c -
 tar xzf tenantwatch-free-0.2.5-linux-amd64.tar.gz && cd tenantwatch-0.2.5
 [ -f tenants.example.json ] || curl -fsSLO https://raw.githubusercontent.com/nizartuanku/tenantwatch/main/tenants.example.json
