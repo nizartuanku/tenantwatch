@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Docs: Honest limits no longer says that a tenant which cannot be assessed is always reported. A scan that fails as a whole raises no finding, and the README now says so.
 ### Documentation
 - `docs/CONCEPTS.md`: the download commands now point at the `v0.2.5` release tag instead of `releases/latest`. A versioned file name behind `latest` returns 404 as soon as the next release ships; the pinned link and its `SHA256SUMS` keep working.
 
