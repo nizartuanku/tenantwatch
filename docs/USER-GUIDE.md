@@ -45,7 +45,8 @@ Info findings labelled **Manual review** are areas TenantWatch could not assess 
 - `-telegram-token <bot token> -telegram-chat <chat id>` sends it through a Telegram bot. Both flags are required together. Pro and Team.
 
 Webhook and syslog are part of every edition. The chat channels belong to Pro and Team: on the free edition the binary refuses the flag at startup and tells you so, rather than starting up and quietly never sending — an alert channel that fails silently is worse than no alert channel at all.
-- Email / Slack / Telegram / PagerDuty / Teams are Pro/Team channels.
+
+There is no email, PagerDuty or Microsoft Teams channel in any build. To reach one of those, point `-webhook` at a relay you run.
 
 ## Tiers
 
