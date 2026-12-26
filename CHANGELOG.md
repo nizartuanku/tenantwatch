@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Docs: Honest limits in the README now says that removing a tenant leaves its open findings behind, and how to clear them.
 - Docs: the README and the user guide no longer list email, PagerDuty and Microsoft Teams alerts. No build has them. Webhook and syslog are in every edition; Slack and Telegram are in Pro and Team.
 - Docs: Honest limits no longer says that a tenant which cannot be assessed is always reported. A scan that fails as a whole raises no finding, and the README now says so.
 ### Documentation

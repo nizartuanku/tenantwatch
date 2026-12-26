@@ -139,6 +139,7 @@ TenantWatch tells you what it *couldn't* assess instead of pretending everything
 - **Google Workspace**: OAuth token audit needs the Reports API; Drive external-sharing policy needs Drive settings; per-user IMAP/POP is a Gmail setting — surfaced as manual-review notes.
 - Email authentication (SPF/DKIM/DMARC) is read from public DNS; DKIM is best-effort (selectors vary), so its absence is reported as "not detected", never as broken.
 - Unlike the rest of the Hexward line, TenantWatch needs outbound access to the Microsoft Graph / Google APIs (it reads *your* tenant, read-only). Credentials and findings stay on your server.
+- **Removing a tenant leaves its open findings behind in this release.** Nothing scans the tenant any more, so they cannot resolve on their own: they stay open and keep counting in the dashboard, also after a restart. The dashboard has no button for this; suppress each one through the API: take its `fingerprint` from `GET /api/findings` and send `POST /api/findings/status` with `{"fingerprint":"…","status":"suppressed"}`.
 
 ## Editions
 
