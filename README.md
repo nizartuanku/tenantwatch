@@ -152,6 +152,8 @@ TenantWatch tells you what it *couldn't* assess instead of pretending everything
 
 The free edition is Apache-2.0 and fully functional for one tenant. **Pro and Team** (licensed builds, offline activation): **[whop.com/nizar-tuanku/tenantwatch?utm_source=github](https://whop.com/nizar-tuanku/tenantwatch?utm_source=github)** — 14-day trial.
 
+**A custom scan interval is not available.** No current TenantWatch build, free or paid, has a setting for it: every edition scans every 12 hours. Pro and Team add **Scan now** to the dashboard. Do not buy Pro or Team for a custom interval today.
+
 **Whop sells paid licences only.** Free: github.com/nizartuanku/tenantwatch — this repository is the free edition, Apache-2.0, no time limit; nothing on Whop is free, so try it here first.
 
 ## Install

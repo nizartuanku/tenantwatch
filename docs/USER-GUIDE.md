@@ -50,4 +50,4 @@ There is no email, PagerDuty or Microsoft Teams channel in any build. To reach o
 
 ## Tiers
 
-Free = 1 tenant, 30-day history, webhook + syslog. Pro = 10 tenants, 365-day history, scan-now, custom interval, chat channels. Team = unlimited. Paste a license key in the dashboard (or drop it next to the binary) — activation is fully offline.
+Free = 1 tenant, 30-day history, webhook + syslog. Pro = 10 tenants, 365-day history, scan-now, chat channels. Team = unlimited. Paste a license key in the dashboard (or drop it next to the binary) — activation is fully offline.
