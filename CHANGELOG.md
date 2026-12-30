@@ -2,10 +2,15 @@
 
 ## Unreleased
 
+## 0.2.6 — 2026-12-30
+
+- **Tenants that cannot be scanned no longer look clean.** When a scan failed (the Microsoft or Google API could not be reached, or the sign-in with your app credentials failed), TenantWatch said nothing: the dashboard showed the tenant with 0 findings, exactly like one that was scanned and had none. Now the dashboard opens with the tenants that were not scanned and why, each row shows when it was last scanned, and "All clear" appears only when every tenant was scanned.
+- **A failed scan is tried again after 30 seconds**, then with growing pauses of up to 15 minutes, instead of at the next scheduled scan. The service log names the tenant and the reason.
+- `GET /api/targets` has new fields: `scan` (`ok`, `failed` or `pending`), `scan_error`, `last_success`, `last_attempt`, `next_try` and `failures`. `GET /api/summary` has `not_scanned` and `pending`. Existing fields are unchanged.
+- The database gains one table, `scan_status`. Nothing needs to be migrated, and an older release ignores it.
 - Docs: the README says plainly that the custom scan interval in the edition table is not in any current build.
 - Docs: Honest limits in the README now says that removing a tenant leaves its open findings behind, and how to clear them.
 - Docs: the README and the user guide no longer list email, PagerDuty and Microsoft Teams alerts. No build has them. Webhook and syslog are in every edition; Slack and Telegram are in Pro and Team.
-- Docs: Honest limits no longer says that a tenant which cannot be assessed is always reported. A scan that fails as a whole raises no finding, and the README now says so.
 ### Documentation
 - `docs/CONCEPTS.md`: the download commands now point at the `v0.2.5` release tag instead of `releases/latest`. A versioned file name behind `latest` returns 404 as soon as the next release ships; the pinned link and its `SHA256SUMS` keep working.
 

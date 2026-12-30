@@ -130,7 +130,7 @@ Environment equivalents: `TENANTWATCH_AI_ASSIST_URL`, `TENANTWATCH_AI_ASSIST_KEY
 
 TenantWatch tells you what it *couldn't* assess instead of pretending everything it didn't read is fine — those show up as `Manual review` info findings. That covers a tenant TenantWatch can read in part.
 
-- **A tenant it cannot read at all looks like a clean tenant in this release.** When a scan fails as a whole (the Microsoft or Google API cannot be reached, or the sign-in with your app credentials fails), TenantWatch raises no finding and prints no error: the dashboard shows the tenant with 0 open findings. A first scan that worked always leaves findings to read, at least the `Manual review` notes, so treat an empty list on a new tenant as "not scanned": check outbound access and the credentials file, then restart TenantWatch to scan again.
+- **A tenant it cannot read at all is listed as "not scanned", with the reason**: the API cannot be reached, or the sign-in with your app credentials fails. TenantWatch tries again after 30 seconds and then at growing intervals of up to 15 minutes. After you change the credentials file, restart TenantWatch, because it reads that file at start-up. It does not send an alert for a failed scan. Releases up to 0.2.5 showed such a tenant as clean.
 
 - **Sign-in Watch on Microsoft 365 needs Entra ID P1 or P2.** Microsoft gates `/auditLogs/signIns` behind premium licensing, and P1 ships with Microsoft 365 **Business Premium** but *not* with Business Basic or Business Standard. On a tenant without it, every sign-in check stays silent and the dashboard says exactly why. All configuration checks are unaffected.
 - **Sign-in Watch on Google Workspace has two blind spots Google itself creates**: the login audit reports no country per event (so `signin-country-hop` cannot run) and no per-event authentication strength (so `signin-admin-1fa` cannot run). Both are reported as unassessed rather than dressed up. In exchange, Google publishes its own `is_suspicious` verdict, which `tenant.signin-suspicious` surfaces.
@@ -162,7 +162,7 @@ See [docs/INSTALL.md](docs/INSTALL.md) for the read-only app-registration (M365)
 
 ```sh
 # from a release tarball
-tar xzf tenantwatch-free-0.2.5-linux-amd64.tar.gz && cd tenantwatch-0.2.5
+tar xzf tenantwatch-free-0.2.6-linux-amd64.tar.gz && cd tenantwatch-0.2.6
 [ -f tenants.example.json ] || curl -fsSLO https://raw.githubusercontent.com/nizartuanku/tenantwatch/main/tenants.example.json
 cp tenants.example.json tenants.json   # fill in your read-only credentials
 ./tenantwatch -creds tenants.json

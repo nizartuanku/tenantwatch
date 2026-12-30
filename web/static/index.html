@@ -57,6 +57,7 @@
     header{background:rgba(13,17,23,.9)} select,input{background:#0d1117;color:var(--ink)} button.ghost{background:#21262d}
     .tenant .prov{background:#21262d}
   }
+  .tenant .why{display:block;font-size:12.5px;color:var(--muted)}
   /* AI Assist ("Explain this finding"): styled apart from the finding itself so it
      always reads as narration, never as a new fact from the engine. */
   button.aibtn{margin-top:9px;padding:5px 11px;font-size:12.5px;background:#eef2f7;color:var(--blue)}
@@ -78,6 +79,8 @@
 
 <div class="wrap">
   <div id="notice" class="notice" style="display:none"></div>
+
+  <div id="scanwarn" class="notice" style="display:none"></div>
 
   <h2>Posture</h2>
   <div class="tiles">
@@ -132,10 +135,11 @@ async function refresh(){
   }catch(e){}
   try{
     const t=await jget('/api/targets');
+    lastTargets=t;scanBanner(t);
     $('tenants').innerHTML = t.length? t.map(x=>{
       const [p,...d]=x.Canonical.split(':');
       const prov = p==='gws'?'Workspace':'M365';
-      return `<div class="tenant"><span class="prov">${prov}</span>${d.join(':')}<button class="rm" onclick="rm('${x.Canonical}')">Remove</button></div>`;
+      return `<div class="tenant"><span class="prov">${prov}</span><span>${esc(d.join(':'))}${scanNote(x)}</span><button class="rm" onclick="rm('${x.Canonical}')">Remove</button></div>`;
     }).join('') : '<div class="hint">No tenants yet. Add one above to begin.</div>';
   }catch(e){}
   try{
@@ -149,8 +153,31 @@ async function refresh(){
       // colour at all — the most serious finding looking the least serious.
       const cls=SEV_CLASS[sv]||'info';
       return `<div class="finding ${cls}"><div class="fhead"><span class="sev ${cls}">${sv}</span><span class="ftitle">${esc(x.title)}</span></div><div class="frem">→ ${esc(x.remediation)}</div><div class="ftarget">${esc(x.target)}</div>${aiEnabled?aiButton(x):''}${aiPanel(x)}</div>`;
-    }).join('') : '<div class="empty">No findings. Add a tenant and TenantWatch will assess its posture on the next scan.</div>';
+    }).join('') : emptyFindings(lastTargets);
   }catch(e){}
+}
+// Zero findings only means "clean" for a tenant that was scanned. These keep the
+// difference on screen.
+var lastTargets=[];
+const when=d=>new Date(d).toLocaleString([],{dateStyle:'medium',timeStyle:'short'});
+function scanBanner(t){
+  const bad=t.filter(x=>x.scan==='failed');
+  $('scanwarn').style.display=bad.length?'block':'none';
+  $('scanwarn').innerHTML=bad.length?`<b>${bad.length} of ${t.length} ${t.length===1?'tenant':'tenants'} could not be scanned.</b> The numbers below say nothing current about ${bad.length===1?'it':'them'}.`+
+    bad.slice(0,5).map(x=>`<div><b>${esc(x.Canonical)}</b>: ${esc(x.scan_error)}</div>`).join(''):'';
+}
+function scanNote(x){
+  if(x.scan==='failed')return `<span class="why"><b>Not scanned.</b> Last scanned: ${x.last_success?when(x.last_success):'never'}${x.next_try?' · next try: '+when(x.next_try):''}</span>`;
+  if(x.scan==='pending')return `<span class="why">First scan pending</span>`;
+  return x.last_success?`<span class="why">Last scanned: ${when(x.last_success)}</span>`:'';
+}
+function emptyFindings(t){
+  const bad=t.filter(x=>x.scan==='failed').length, wait=t.filter(x=>x.scan==='pending').length;
+  const msg=!t.length?'Nothing is being scanned yet. Add a tenant to begin.'
+    :bad?`No findings, but ${bad} of ${t.length} not scanned. This is not an all-clear.`
+    :wait?'Waiting for the first scan to finish.'
+    :'No findings in the last scan.';
+  return `<div class="empty">${msg}</div>`;
 }
 function esc(s){return (s||'').replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}
 async function addTenant(){
