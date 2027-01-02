@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Docs: the README says plainly that history is the same in every edition. No current build deletes old findings; the per-edition history limits in the edition table were never built.
 ## 0.2.6 — 2026-12-30
 
 - **Tenants that cannot be scanned no longer look clean.** When a scan failed (the Microsoft or Google API could not be reached, or the sign-in with your app credentials failed), TenantWatch said nothing: the dashboard showed the tenant with 0 findings, exactly like one that was scanned and had none. Now the dashboard opens with the tenants that were not scanned and why, each row shows when it was last scanned, and "All clear" appears only when every tenant was scanned.

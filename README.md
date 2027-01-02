@@ -146,13 +146,14 @@ TenantWatch tells you what it *couldn't* assess instead of pretending everything
 | | Free (this repo) | Pro | Team |
 |---|---|---|---|
 | Tenants | 1 | 10 | unlimited |
-| History | 30 days | 365 days | unlimited |
 | Scan now / custom interval | — | ✓ | ✓ |
 | Channels | webhook, syslog | + Slack, Telegram | + Slack, Telegram |
 
 The free edition is Apache-2.0 and fully functional for one tenant. **Pro and Team** (licensed builds, offline activation): **[whop.com/nizar-tuanku/tenantwatch?utm_source=github](https://whop.com/nizar-tuanku/tenantwatch?utm_source=github)** — 14-day trial.
 
 **A custom scan interval is not available.** No current TenantWatch build, free or paid, has a setting for it: every edition scans every 12 hours. Pro and Team add **Scan now** to the dashboard. Do not buy Pro or Team for a custom interval today.
+
+**History is the same in every edition.** No current TenantWatch build, free or paid, deletes old findings: resolved findings stay in the local database. Earlier versions of this table listed 30 days for Free, one year for Pro and unlimited history for Team; those limits were never built. Do not buy Pro or Team for longer history.
 
 **Whop sells paid licences only.** Free: github.com/nizartuanku/tenantwatch — this repository is the free edition, Apache-2.0, no time limit; nothing on Whop is free, so try it here first.
 
